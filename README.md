@@ -68,3 +68,15 @@ src/
 ├── App.jsx           # Main Router and Layout Logic
 └── main.jsx          # Entry point
 
+## 👨‍💻 About the Author
+
+**Daniel Duque**
+*Full Stack Developer | Computer Engineering Student at UNED (Spain)*
+
+I combine strong academic foundations with practical execution in **React, Python, and SEO**. My background as a **Lieutenant (Retired) of the Colombian Army** has instilled in me a unique discipline, strategic thinking, and leadership capability that I now apply to **Agile Software Development (SCRUM)**.
+
+I specialize in **"Deep Work"** to solve complex logical problems and build optimized, market-ready products.
+
+---
+
+*© 2026 Daniel Duque. All rights reserved.*
