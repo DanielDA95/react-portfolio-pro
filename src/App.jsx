@@ -1,12 +1,23 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import axios from "axios";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-// 1. IMPORTAMOS EL CONTENEDOR DE PROYECTOS
-import PortfolioContainer from "./components/portfolio/portfolio-container";
+// Importamos el helper de Iconos
+import Icons from "./helpers/icons";
+
+// Importamos Componentes y Páginas
 import NavigationContainer from "./components/navigation/navigation-container";
+import PortfolioContainer from "./components/portfolio/portfolio-container";
+import About from "./pages/about";
+import Contact from "./pages/contact";
+import Blog from "./pages/blog";
+import Auth from "./pages/auth";
 
 function App() {
+  // Inicializamos los iconos
+  Icons();
+
   const [loggedInStatus, setLoggedInStatus] = useState("NOT_LOGGED_IN");
 
   const handleSuccessfulLogin = () => {
@@ -21,14 +32,10 @@ function App() {
     setLoggedInStatus("NOT_LOGGED_IN");
   };
 
-  useEffect(() => {
-    checkLoginStatus();
-  }, []);
-
   const checkLoginStatus = () => {
     axios
       .get("https://api.devcamp.space/logged_in", {
-        withCredentials: true 
+        withCredentials: true
       })
       .then(response => {
         const loggedIn = response.data.logged_in;
@@ -46,26 +53,47 @@ function App() {
       });
   };
 
+  // Verificamos el estado al cargar la app
+  useEffect(() => {
+    checkLoginStatus();
+  }, []);
+
   return (
     <div className="container">
       <Router>
         <div>
-          {/* AHORA SÍ SE VE EL MENÚ */}
           <NavigationContainer 
-          loggedInStatus={loggedInStatus} 
-          handleSuccessfulLogout={handleSuccessfulLogout}
+              loggedInStatus={loggedInStatus} 
+              handleSuccessfulLogout={handleSuccessfulLogout} 
           />
 
-          <h2>Estado actual: {loggedInStatus}</h2>
+          {/* Puedes descomentar esto si quieres ver el estado en pantalla para debug */}
+          {/* <h2>Estado actual: {loggedInStatus}</h2> */}
 
           <Routes>
-            {/* 2. AQUÍ ESTÁ EL CAMBIO: Usamos PortfolioContainer */}
+            {/* Ruta Home (Portafolio) */}
             <Route path="/" element={<PortfolioContainer />} />
             
-            <Route path="/auth" element={<div>Login Page (Pronto)</div>} />
-            <Route path="/about-me" element={<div>About Page (Pronto)</div>} />
-            <Route path="/contact" element={<div>Contact Page (Pronto)</div>} />
-            <Route path="/blog" element={<div>Blog Page (Pronto)</div>} />
+            {/* Ruta Login: Pasamos las funciones para actualizar el estado */}
+            <Route 
+              path="/auth" 
+              element={
+                <Auth
+                  handleSuccessfulLogin={handleSuccessfulLogin}
+                  handleUnsuccessfulLogin={handleUnsuccessfulLogin}
+                />
+              } 
+            />
+
+            {/* Páginas estáticas */}
+            <Route path="/about-me" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/blog" element={<Blog />} />
+
+            {/* Placeholder para el Manager (lo haremos luego) */}
+            <Route path="/portfolio-manager" element={<div>Portfolio Manager (Pronto)</div>} />
+            
+            {/* Ruta 404 */}
             <Route path="*" element={<div>404 No Encontrado</div>} />
           </Routes>
         </div>
