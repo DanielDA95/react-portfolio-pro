@@ -67,6 +67,7 @@ src/
 ├── i18n.js           # Internationalization configuration & Dictionaries
 ├── App.jsx           # Main Router and Layout Logic
 └── main.jsx          # Entry point
+```
 
 ## 👨‍💻 About the Author
 
