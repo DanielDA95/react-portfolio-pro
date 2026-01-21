@@ -1,19 +1,18 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { useTranslation } from "react-i18next"; // <--- 1. Importamos la librería de traducción
 import PortfolioItem from "./portfolio-item";
 
 export default function PortfolioContainer() {
-  const [pageTitle, setPageTitle] = useState("Bienvenido a mi Portafolio");
-  const [data, setData] = useState([]); // Aquí guardaremos tus proyectos
+  const { t } = useTranslation(); // <--- 2. Activamos el traductor
+  const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // CATEGORÍAS: Filtros para los botones (puedes cambiarlos según tus proyectos reales)
-  // Ejemplo: "eCommerce", "Scheduling", "Enterprise"
+  // LOGICA DE FILTROS
   const handleFilter = (filter) => {
     if (filter === "CLEAR_FILTERS") {
       getPortfolioItems();
     } else {
-      // Filtrado local (más rápido que llamar a la API otra vez)
       getPortfolioItems(filter);
     }
   };
@@ -23,10 +22,8 @@ export default function PortfolioContainer() {
       .get("https://danielduque.devcamp.space/portfolio/portfolio_items")
       .then((response) => {
         if (filter) {
-          // Si hay filtro, mostramos solo esa categoría
           setData(response.data.portfolio_items.filter(item => item.category === filter));
         } else {
-          // Si no, mostramos todos
           setData(response.data.portfolio_items);
         }
         setIsLoading(false);
@@ -37,12 +34,10 @@ export default function PortfolioContainer() {
       });
   };
 
-  // useEffect vacío = Se ejecuta una sola vez al cargar la página
   useEffect(() => {
     getPortfolioItems();
   }, []);
 
-  // Mapeamos los datos para crear las tarjetas
   const portfolioItems = data.map((item) => {
     return <PortfolioItem key={item.id} item={item} />;
   });
@@ -52,17 +47,33 @@ export default function PortfolioContainer() {
   }
 
   return (
-    <div className="portfolio-items-wrapper">
+    // ESTRUCTURA MODERNA: Un padre envuelve todo
+    <div className="portfolio-main-wrapper">
+      
+      {/* ZONA DE FILTROS (Arriba) - Usamos t() para traducir */}
       <div className="filter-links">
-          {/* Botones de filtro: Ajusta estos nombres a las categorías que usaste en el curso */}
-          <button className="btn" onClick={() => handleFilter("eCommerce")}>eCommerce</button>
-          <button className="btn" onClick={() => handleFilter("Scheduling")}>Scheduling</button>
-          <button className="btn" onClick={() => handleFilter("Enterprise")}>Enterprise</button>
-          <button className="btn" onClick={() => handleFilter("CLEAR_FILTERS")}>Todos</button>
+          <button className="btn" onClick={() => handleFilter("eCommerce")}>
+            {t('filters.ecommerce')}
+          </button>
+          
+          <button className="btn" onClick={() => handleFilter("Scheduling")}>
+            {t('filters.scheduling')}
+          </button>
+          
+          <button className="btn" onClick={() => handleFilter("Enterprise")}>
+            {t('filters.enterprise')}
+          </button>
+          
+          <button className="btn" onClick={() => handleFilter("CLEAR_FILTERS")}>
+            {t('filters.all')}
+          </button>
       </div>
 
-      {/* Grid de items */}
-      {portfolioItems}
+      {/* ZONA DE PROYECTOS (Grid) */}
+      <div className="portfolio-items-wrapper">
+        {portfolioItems}
+      </div>
+      
     </div>
   );
 }

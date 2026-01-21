@@ -1,30 +1,60 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import BlogItem from "../components/blog/blog-item";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import BlogItem from "../components/blog/blog-item";
+import BlogModal from "../components/modals/blog-modal";
 
-export default function Blog() {
+export default function Blog(props) {
   const [blogItems, setBlogItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [blogModalIsOpen, setBlogModalIsOpen] = useState(false);
 
   const getBlogItems = () => {
     axios
-      .get("https://danielduque.devcamp.space/portfolio/portfolio_blogs", {
+      .get("https://danielduque.devcamp.space/portfolio/portfolio_blogs?order_by=created_at&direction=desc", {
         withCredentials: true
       })
       .then(response => {
-        // MIRA AQUÍ: Esto imprimirá los datos en la consola del navegador (F12)
-        console.log("Datos del Blog:", response.data); 
         setBlogItems(response.data.portfolio_blogs);
         setIsLoading(false);
       })
       .catch(error => {
         console.log("getBlogItems error", error);
-        setError(true);
         setIsLoading(false);
       });
+  };
+
+  // --- FUNCIÓN NUEVA: BORRAR BLOG ---
+  const handleDeleteClick = (blog) => {
+    axios
+      .delete(
+        `https://danielduque.devcamp.space/portfolio/portfolio_blogs/${blog.id}`,
+        { withCredentials: true }
+      )
+      .then(response => {
+        // Filtramos la lista para quitar el borrado
+        setBlogItems(blogItems.filter(blogItem => {
+          return blog.id !== blogItem.id;
+        }));
+      })
+      .catch(error => {
+        console.log("delete blog error", error);
+      });
+  };
+  // ----------------------------------
+
+  const handleNewBlogClick = () => {
+    setBlogModalIsOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setBlogModalIsOpen(false);
+  };
+
+  const handleSuccessfulNewBlogSubmission = (blog) => {
+    setBlogModalIsOpen(false);
+    setBlogItems([blog].concat(blogItems));
   };
 
   useEffect(() => {
@@ -32,33 +62,42 @@ export default function Blog() {
   }, []);
 
   const blogRecords = blogItems.map(blogItem => {
-    return <BlogItem key={blogItem.id} blogItem={blogItem} />;
+    return (
+        <BlogItem 
+            key={blogItem.id} 
+            blogItem={blogItem}
+            loggedInStatus={props.loggedInStatus} // Pasamos el permiso
+            handleDeleteClick={handleDeleteClick} // Pasamos la función borrar
+        />
+    );
   });
 
   return (
     <div className="blog-container">
-      {/* 1. Muestra Loading mientras carga */}
+      <BlogModal
+        handleSuccessfulNewBlogSubmission={handleSuccessfulNewBlogSubmission}
+        handleModalClose={handleModalClose}
+        modalIsOpen={blogModalIsOpen}
+      />
+
+      {/* El botón de "+" solo sale si estás logueado */}
+      {props.loggedInStatus === "LOGGED_IN" ? (
+        <div className="new-blog-link">
+            <a onClick={handleNewBlogClick} style={{cursor: "pointer", fontSize: "2rem", color: "#00cb79"}}>
+                <FontAwesomeIcon icon="plus-circle" />
+            </a>
+        </div>
+      ) : null}
+
       {isLoading ? (
         <div className="content-loader">
             <FontAwesomeIcon icon="spinner" spin /> Cargando...
         </div>
-      ) : null}
-
-      {/* 2. Si hubo error */}
-      {error ? <div className="error">Hubo un error cargando el blog.</div> : null}
-
-      {/* 3. Si no hay error, pero la lista está vacía */}
-      {!isLoading && !error && blogItems.length === 0 ? (
-          <div className="no-posts" style={{textAlign: 'center', marginTop: '50px'}}>
-              <h2>No hay entradas publicadas todavía.</h2>
-              <p>Inicia sesión en el administrador para crear tu primer post.</p>
-          </div>
-      ) : null}
-
-      {/* 4. Si hay posts, los muestra */}
-      <div className="blog-wrapper">
-        {blogRecords}
-      </div>
+      ) : (
+        <div className="blog-wrapper">
+            {blogRecords}
+        </div>
+      )}
     </div>
   );
 };

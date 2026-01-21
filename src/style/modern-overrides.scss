@@ -1,0 +1,223 @@
+/* --- PALETA NEURO-DESIGN: CONFIANZA & MODERNIDAD --- */
+/* Azul Royal (#2563eb): Transmite inteligencia, comunicación y confianza. 
+   Slate (#0f172a): Transmite autoridad, solidez y elegancia moderna.
+   Gris Hielo (#f8fafc): Transmite limpieza, honestidad y orden.
+*/
+
+$primary-color: #2563eb;      /* Azul Royal (Acción/Confianza) */
+$primary-hover: #1d4ed8;      /* Azul más oscuro para hover */
+$dark-nav: #0f172a;           /* Azul Noche (Navegación/Texto fuerte) */
+$body-bg: #f8fafc;            /* Gris Hielo (Fondo) */
+$card-bg: #ffffff;            /* Blanco Puro */
+$text-secondary: #64748b;     /* Gris medio para textos secundarios */
+
+$shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+$radius-std: 12px;
+
+/* 1. RESET Y FONDO GENERAL */
+body {
+  background-color: $body-bg !important;
+  color: $dark-nav;
+  font-family: 'Montserrat', sans-serif; /* Montserrat es excelente para títulos modernos */
+  line-height: 1.6;
+}
+
+/* 2. BARRA DE NAVEGACIÓN (Estilo Minimalista Premium) */
+.nav-wrapper {
+  background-color: rgba(255, 255, 255, 0.95) !important; /* Semi-transparente */
+  backdrop-filter: blur(10px); /* Efecto vidrio esmerilado (Muy moderno) */
+  box-shadow: $shadow-sm;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 15px 50px !important;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .left-side {
+    display: flex;
+    gap: 30px;
+  }
+
+  .nav-link-wrapper a {
+    color: $text-secondary !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: $primary-color !important;
+    }
+  }
+
+  .nav-link-active {
+    color: $primary-color !important;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: $primary-color;
+      border-radius: 3px 3px 0 0;
+    }
+    border-bottom: none !important;
+  }
+
+  .brand {
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: -0.5px; /* Kerning ajustado es signo de modernidad */
+    color: $dark-nav;
+  }
+}
+
+/* 3. FILTROS (Botones limpios) */
+.filter-links {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 12px;
+  margin: 40px 0 !important;
+  flex-wrap: wrap;
+
+  .btn {
+    background: white;
+    color: $text-secondary;
+    border: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: $shadow-sm;
+
+    &:hover {
+      background: $primary-color;
+      color: white;
+      border-color: $primary-color;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); /* Resplandor azul */
+      transform: translateY(-1px);
+    }
+  }
+}
+
+/* 4. GRID DEL PORTAFOLIO */
+.portfolio-items-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 0 50px 50px 50px;
+  
+  .portfolio-item-wrapper {
+    border-radius: $radius-std;
+    overflow: hidden;
+    box-shadow: $shadow-sm;
+    transition: all 0.3s ease;
+    border: 1px solid #f1f5f9;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      
+      .portfolio-img-background {
+        transform: scale(1.05); /* Zoom sutil en la imagen */
+      }
+    }
+
+    .portfolio-img-background {
+      transition: transform 0.5s ease;
+    }
+  }
+}
+
+/* 5. BLOG & DETALLES (Estilo Documento Limpio) */
+.blog-container {
+  max-width: 850px !important;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.content-container, .blog-item-wrapper {
+  background-color: $card-bg;
+  padding: 40px;
+  border-radius: $radius-std;
+  border: 1px solid #e2e8f0; /* Borde sutil */
+  box-shadow: $shadow-sm;
+  margin-bottom: 30px;
+}
+
+.blog-item-wrapper {
+    transition: border-color 0.3s ease;
+    &:hover {
+        border-color: $primary-color; /* Borde azul al pasar el ratón */
+    }
+}
+
+/* Títulos con personalidad */
+h1 {
+  color: $dark-nav;
+  letter-spacing: -0.02em;
+}
+
+/* 6. RESPONSIVE MOBILE */
+@media (max-width: 1000px) {
+  .portfolio-items-wrapper {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 20px 40px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-wrapper {
+    flex-direction: column;
+    padding: 15px !important;
+    gap: 15px;
+    backdrop-filter: none; /* Mejor rendimiento en móviles */
+    background-color: white !important;
+
+    .left-side {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      
+      .nav-link-wrapper {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+    }
+    
+    .nav-link-active::after {
+        display: none; /* Quitamos la línea inferior en móvil */
+    }
+  }
+
+  .portfolio-items-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Arreglo para que las páginas About/Contact no se rompan */
+  .content-page-wrapper, .auth-page-wrapper, .portfolio-manager-wrapper {
+      grid-template-columns: 1fr !important;
+      height: auto !important;
+  }
+  
+  .left-column {
+      height: 250px !important;
+      width: 100% !important;
+      background-position: center top !important;
+  }
+
+  .right-column {
+      padding: 30px 20px !important;
+  }
+}

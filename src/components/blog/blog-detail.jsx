@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import parse from "html-react-parser"; // Esto convierte el HTML en algo visible
-import { useParams } from "react-router-dom";
+import parse from "html-react-parser";
+import { useParams, Link } from "react-router-dom"; // <--- AÑADIMOS Link
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"; // <--- AÑADIMOS Iconos
 
 export default function BlogDetail() {
-  const { slug } = useParams(); // Obtenemos el ID de la URL
+  const { slug } = useParams();
   const [blogItem, setBlogItem] = useState({});
   const [content, setContent] = useState("");
   const [featuredImage, setFeaturedImage] = useState("");
@@ -21,7 +22,7 @@ export default function BlogDetail() {
       )
       .then(response => {
         setBlogItem(response.data.portfolio_blog);
-        setContent(response.data.portfolio_blog.content);
+        setContent(response.data.portfolio_blog.content || "");
         setFeaturedImage(response.data.portfolio_blog.featured_image_url);
       })
       .catch(error => {
@@ -32,9 +33,17 @@ export default function BlogDetail() {
   return (
     <div className="blog-container">
       <div className="content-container">
+        
+        {/* --- BOTÓN DE VOLVER --- */}
+        <div style={{ marginBottom: "20px" }}>
+            <Link to="/blog" style={{ textDecoration: "none", color: "#666", fontWeight: "bold" }}>
+                <FontAwesomeIcon icon="arrow-left" /> Volver al Blog
+            </Link>
+        </div>
+        {/* ----------------------- */}
+
         <h1>{blogItem.title}</h1>
 
-        {/* Si tiene imagen destacada, la mostramos */}
         {featuredImage ? (
           <div className="featured-image-wrapper">
             <img src={featuredImage} alt="blog" width="100%" />
@@ -42,7 +51,6 @@ export default function BlogDetail() {
         ) : null}
 
         <div className="content">
-            {/* Aquí ocurre la magia: convertimos el HTML guardado en React */}
             {parse(content)}
         </div>
       </div>

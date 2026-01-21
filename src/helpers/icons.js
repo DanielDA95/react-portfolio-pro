@@ -1,6 +1,6 @@
 import { library } from "@fortawesome/fontawesome-svg-core";
 
-// Importamos los iconos específicos que vamos a usar en toda la app
+// Importamos los iconos
 import { 
   faTrash, 
   faSignOutAlt, 
@@ -11,11 +11,12 @@ import {
   faEnvelope, 
   faMapMarkedAlt, 
   faLock,
-  faCheck // <--- ESTE ES EL NUEVO
+  faCheck,
+  faArrowLeft, // <--- NUEVO
+  faGlobe
 } from "@fortawesome/free-solid-svg-icons";
 
 const Icons = () => {
-  // Los añadimos a la librería global
   return library.add(
     faTrash, 
     faSignOutAlt, 
@@ -26,7 +27,9 @@ const Icons = () => {
     faEnvelope, 
     faMapMarkedAlt, 
     faLock,
-    faCheck // <--- IMPORTANTE AÑADIRLO AQUÍ TAMBIÉN
+    faCheck,
+    faArrowLeft, // <--- AÑADIDO
+    faGlobe
   );
 };
 

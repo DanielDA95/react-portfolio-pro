@@ -94,7 +94,7 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             
             {/* Blog */}
-            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog" element={<Blog loggedInStatus={loggedInStatus} />} />
             <Route path="/b/:slug" element={<BlogDetail />} />
 
             {/* Gestor del Portafolio (Solo visible si entraste, pero accesible por URL) */}
