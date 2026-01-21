@@ -3,23 +3,28 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import axios from "axios";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-// Importamos el helper de Iconos
+// Importamos el helper de Iconos (para que funcionen en toda la app)
 import Icons from "./helpers/icons";
 
-// Importamos Componentes y Páginas
+// --- IMPORTACIÓN DE COMPONENTES Y PÁGINAS ---
 import NavigationContainer from "./components/navigation/navigation-container";
 import PortfolioContainer from "./components/portfolio/portfolio-container";
+import PortfolioManager from "./pages/portfolio-manager";
+import PortfolioDetail from "./components/portfolio/portfolio-detail"; // <--- NUEVO
+import Auth from "./pages/auth";
 import About from "./pages/about";
 import Contact from "./pages/contact";
 import Blog from "./pages/blog";
-import Auth from "./pages/auth";
+import BlogDetail from "./components/blog/blog-detail";
 
 function App() {
-  // Inicializamos los iconos
+  // 1. Inicializamos la librería de iconos
   Icons();
 
+  // 2. Estado de autenticación
   const [loggedInStatus, setLoggedInStatus] = useState("NOT_LOGGED_IN");
 
+  // 3. Funciones manejadoras (Handlers)
   const handleSuccessfulLogin = () => {
     setLoggedInStatus("LOGGED_IN");
   };
@@ -49,11 +54,11 @@ function App() {
         }
       })
       .catch(error => {
-        console.log("Error", error);
+        console.log("Error checking login status", error);
       });
   };
 
-  // Verificamos el estado al cargar la app
+  // 4. Verificar login al cargar la página
   useEffect(() => {
     checkLoginStatus();
   }, []);
@@ -62,19 +67,18 @@ function App() {
     <div className="container">
       <Router>
         <div>
+          {/* BARRA DE NAVEGACIÓN */}
           <NavigationContainer 
               loggedInStatus={loggedInStatus} 
               handleSuccessfulLogout={handleSuccessfulLogout} 
           />
 
-          {/* Puedes descomentar esto si quieres ver el estado en pantalla para debug */}
-          {/* <h2>Estado actual: {loggedInStatus}</h2> */}
-
+          {/* RUTAS DE LA APLICACIÓN */}
           <Routes>
-            {/* Ruta Home (Portafolio) */}
+            {/* Home: Muestra la rejilla de proyectos */}
             <Route path="/" element={<PortfolioContainer />} />
             
-            {/* Ruta Login: Pasamos las funciones para actualizar el estado */}
+            {/* Login */}
             <Route 
               path="/auth" 
               element={
@@ -85,16 +89,23 @@ function App() {
               } 
             />
 
-            {/* Páginas estáticas */}
+            {/* Páginas Estáticas */}
             <Route path="/about-me" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/blog" element={<Blog />} />
-
-            {/* Placeholder para el Manager (lo haremos luego) */}
-            <Route path="/portfolio-manager" element={<div>Portfolio Manager (Pronto)</div>} />
             
-            {/* Ruta 404 */}
-            <Route path="*" element={<div>404 No Encontrado</div>} />
+            {/* Blog */}
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/b/:slug" element={<BlogDetail />} />
+
+            {/* Gestor del Portafolio (Solo visible si entraste, pero accesible por URL) */}
+            <Route path="/portfolio-manager" element={<PortfolioManager />} />
+
+            {/* --- RUTA DE DETALLE (NUEVA) --- */}
+            {/* :slug es el comodín (el ID del proyecto) */}
+            <Route path="/portfolio/:slug" element={<PortfolioDetail />} />
+            
+            {/* Error 404 */}
+            <Route path="*" element={<div>404 - Página no encontrada</div>} />
           </Routes>
         </div>
       </Router>
