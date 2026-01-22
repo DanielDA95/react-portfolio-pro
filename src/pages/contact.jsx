@@ -1,9 +1,9 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useTranslation } from "react-i18next"; // <--- Importamos traducción
+import { useTranslation } from "react-i18next"; 
 
 export default function Contact() {
-  const { t } = useTranslation(); // <--- Usamos el hook
+  const { t } = useTranslation(); 
 
   // Estilos locales
   const inputStyle = {
@@ -39,7 +39,7 @@ export default function Contact() {
       <div
         className="left-column"
         style={{
-          background: "url('/images/auth/login.jpg') no-repeat",
+          background: "url('/images/auth/login.jpg') no-repeat", // Asegúrate de que esta imagen exista
           backgroundSize: "cover",
           backgroundPosition: "center",
           filter: "grayscale(20%) contrast(110%)"
@@ -49,7 +49,6 @@ export default function Contact() {
       <div className="right-column" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         
         <div className="contact-header" style={{ marginBottom: '30px' }}>
-            {/* TÍTULOS TRADUCIDOS */}
             <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>{t('contact.title')}</h1>
             <p style={{ color: '#64748b', fontSize: '1.1rem' }}>
                 {t('contact.subtitle')}
@@ -74,12 +73,10 @@ export default function Contact() {
 
         <div className="contact-form-container" style={{ background: '#f8fafc', padding: '25px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
             <h3 style={{ marginTop: 0, color: '#0f172a' }}>{t('contact.form_title')}</h3>
-            
-            {/* RECUERDA PONER AQUÍ TU URL DE FORMSPREE */}
-            <form action="https://formspree.io/f/mbejjrzr" method="POST"> 
+
+            <form action="https://formspree.io/f/maqennjz" method="POST"> 
                 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
-                    {/* PLACEHOLDERS TRADUCIDOS */}
                     <input type="text" name="name" placeholder={t('contact.name')} style={inputStyle} required />
                     <input type="email" name="email" placeholder={t('contact.email')} style={inputStyle} required />
                 </div>
