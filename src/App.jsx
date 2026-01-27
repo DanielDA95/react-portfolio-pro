@@ -10,12 +10,15 @@ import Icons from "./helpers/icons";
 import NavigationContainer from "./components/navigation/navigation-container";
 import PortfolioContainer from "./components/portfolio/portfolio-container";
 import PortfolioManager from "./pages/portfolio-manager";
-import PortfolioDetail from "./components/portfolio/portfolio-detail"; // <--- NUEVO
+import PortfolioDetail from "./components/portfolio/portfolio-detail"; 
 import Auth from "./pages/auth";
 import About from "./pages/about";
 import Contact from "./pages/contact";
 import Blog from "./pages/blog";
 import BlogDetail from "./components/blog/blog-detail";
+
+// 👇 ¡ESTA ES LA LÍNEA QUE FALTABA! 👇
+import { Intro } from "./components/Intro"; 
 
 function App() {
   // 1. Inicializamos la librería de iconos
@@ -65,6 +68,9 @@ function App() {
 
   return (
     <div className="container">
+      {/* AHORA SÍ FUNCIONARÁ PORQUE ESTÁ IMPORTADO */}
+      <Intro />
+      
       <Router>
         <div>
           {/* BARRA DE NAVEGACIÓN */}
@@ -100,8 +106,7 @@ function App() {
             {/* Gestor del Portafolio (Solo visible si entraste, pero accesible por URL) */}
             <Route path="/portfolio-manager" element={<PortfolioManager />} />
 
-            {/* --- RUTA DE DETALLE (NUEVA) --- */}
-            {/* :slug es el comodín (el ID del proyecto) */}
+            {/* --- RUTA DE DETALLE --- */}
             <Route path="/portfolio/:slug" element={<PortfolioDetail />} />
             
             {/* Error 404 */}
