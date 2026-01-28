@@ -5,25 +5,19 @@
     padding-bottom: 50px;
 }
 
-/* --- TÍTULO DE SECCIÓN (NUEVO) --- */
+/* --- TÍTULO DE SECCIÓN --- */
 .portfolio-section-title {
     text-align: center;
-    color: #0F172A; /* Color Navy (Charcoal) */
+    color: #0F172A;
     font-family: "Titillium Web", sans-serif;
-    font-weight: 900; /* Extra negrita */
+    font-weight: 900;
     font-size: 1.9rem;
     text-transform: uppercase;
     letter-spacing: 2px;
-    margin-top: 60px; /* Separación de lo de arriba */
-    margin-bottom: 0px; /* Pegadito a los filtros */
-    
-    /* Pequeño detalle decorativo (opcional) */
-    position: relative;
-    display: inline-block;
-    width: 100%;
+    margin-top: 60px;
+    margin-bottom: 0px;
 }
 
-/* Ajuste móvil para el título */
 @media (max-width: 600px) {
     .portfolio-section-title {
         font-size: 1.8rem;
@@ -36,8 +30,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 25px; /* Más espacio entre botones */
-    padding: 40px 0; /* Más aire arriba y abajo */
+    gap: 25px;
+    padding: 40px 0;
     flex-wrap: wrap;
 
     .btn {
@@ -46,25 +40,20 @@
         border: none;
         padding: 10px 20px;
         transition: all 0.3s ease;
-        
-        /* AUMENTADO: Más peso y tamaño para legibilidad */
         font-weight: 800; 
-        font-size: 1.1rem; /* Aprox 17-18px */
-        
+        font-size: 1.1rem;
         text-transform: uppercase;
         letter-spacing: 1px;
         cursor: pointer;
         position: relative;
 
-        &:hover {
-            color: #38bdf8;
-        }
+        &:hover { color: #38bdf8; }
 
         &::after {
             content: '';
             position: absolute;
             width: 0;
-            height: 3px; /* Línea un poco más gruesa */
+            height: 3px;
             bottom: 5px;
             left: 50%;
             background-color: #38bdf8;
@@ -72,9 +61,7 @@
             transform: translateX(-50%);
         }
 
-        &:hover::after {
-            width: 80%;
-        }
+        &:hover::after { width: 80%; }
     }
 }
 
@@ -82,31 +69,40 @@
 .portfolio-items-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr; 
-    gap: 0; 
     
-    @media (max-width: 900px) {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    @media (max-width: 600px) {
-        grid-template-columns: 1fr;
-    }
+    @media (max-width: 900px) { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 600px) { grid-template-columns: 1fr; }
 
     .portfolio-item-wrapper {
         position: relative;
         height: 350px;
         overflow: hidden;
         cursor: pointer;
+        text-decoration: none;
 
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9); 
+            opacity: 0; 
+            transition: opacity 1s ease-in-out; 
+            z-index: 1; 
+        }
+
+        /* 1. IMAGEN DE FONDO */
         .portfolio-img-background {
             height: 100%;
             width: 100%;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            transition: transform 0.5s ease;
         }
 
+        /* 2. TEXTO Y LOGO */
         .img-text-wrapper {
             position: absolute;
             top: 0;
@@ -117,51 +113,61 @@
             height: 100%;
             width: 100%;
             text-align: center;
-            padding: 0 20px;
-            
-            background-color: rgba(15, 23, 42, 0.9); 
-            opacity: 0; 
-            transition: opacity 0.3s ease-in-out;
+            padding: 0 20px; 
+            box-sizing: border-box; 
+            overflow-wrap: break-word; 
+            z-index: 2; 
+
+            .logo-wrapper {
+                img {
+                    width: 50%; 
+                    margin-bottom: 20px;
+                }
+            }
 
             .subtitle {
                 font-family: "Titillium Web", sans-serif;
-                font-weight: 800; /* Extra Bold */
-                color: #38bdf8;
-                
-                /* AUMENTADO: De 1.5rem a 2.2rem para impacto visual */
-                font-size: 2.2rem; 
-                
-                margin-bottom: 5px;
-                text-transform: uppercase; /* Opcional: mayúsculas para más fuerza */
-            }
+                font-weight: 400; 
+                color: transparent; 
+                transition: 1s ease-in-out; 
+                font-size: 1.1rem; 
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                width: 100%; 
+            } 
         }
 
+        /* --- LÓGICA DE HOVER --- */
         &:hover {
-            .portfolio-img-background {
-                transform: scale(1.1);
-            }
-            .img-text-wrapper {
-                opacity: 1;
-            }
+            &::before { opacity: 1; }
+            .subtitle { color: #38bdf8; }
         }
     }
 }
 
-/* --- TARJETA DE LLAMADA A LA ACCIÓN (CTA) - NUEVO --- */
+/* --- TARJETA DE LLAMADA A LA ACCIÓN (CTA) --- */
 .cta-card-wrapper {
-    background-color: #0F172A; /* Tu color Navy Blue */
-    text-decoration: none; /* Quitar subrayado del Link */
+    background-color: #0F172A; 
+    text-decoration: none;
     display: flex;
     justify-content: center;
     align-items: center;
     transition: all 0.3s ease;
-    border: 2px dashed #38bdf8; /* Borde discontinuo color Cyan */
+    border: 2px dashed #38bdf8;
     box-sizing: border-box;
+
+    /* --- CORRECCIÓN CLAVE AQUÍ --- */
+    /* Desactivamos la capa oscura (overlay) solo para esta tarjeta */
+    &::before {
+        display: none !important;
+    }
+    /* ----------------------------- */
 
     .cta-content {
         text-align: center;
         padding: 20px;
         color: white;
+        z-index: 5; /* Aseguramos que el contenido esté bien arriba */
 
         h3 {
             font-family: "Titillium Web", sans-serif;
@@ -174,7 +180,7 @@
 
         p {
             font-size: 1.1rem;
-            color: #cbd5e1; /* Gris claro */
+            color: #cbd5e1;
             margin-bottom: 20px;
         }
 
@@ -186,17 +192,11 @@
         }
     }
 
-    /* EFECTO HOVER */
+    /* EFECTO HOVER PROPIO DEL CTA */
     &:hover {
-        background-color: #1e293b; /* Un poco más claro al pasar el mouse */
-        border-style: solid; /* El borde se vuelve sólido */
-        
-        .cta-icon {
-            transform: scale(1.2) rotate(-10deg); /* El cohete se mueve */
-        }
-        
-        h3 {
-            color: #38bdf8; /* El título se ilumina en Cyan */
-        }
+        background-color: #1e293b; /* Se aclara un poco, sin ponerse negro */
+        border-style: solid;
+        .cta-icon { transform: scale(1.2) rotate(-10deg); }
+        h3 { color: #38bdf8; }
     }
 }

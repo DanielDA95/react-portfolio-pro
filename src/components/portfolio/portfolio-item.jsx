@@ -1,43 +1,32 @@
-import React, { useState } from "react";
+import React from "react"; // Ya no necesitamos useState
 import { Link } from "react-router-dom";
 
 export default function PortfolioItem(props) {
-  // Estado para el hover de la imagen (mouse encima)
-  const [portfolioItemClass, setPortfolioItemClass] = useState("");
-
-  const handleMouseEnter = () => {
-    setPortfolioItemClass("image-blur");
-  };
-
-  const handleMouseLeave = () => {
-    setPortfolioItemClass("");
-  };
-
-  // Extraemos los datos que vienen de la API
+  // Extraer datos de las props
   const { id, description, thumb_image_url, logo_url } = props.item;
 
   return (
     <Link to={`/portfolio/${id}`}>
-      <div
-        className="portfolio-item-wrapper"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        <div
-          className={"portfolio-img-background " + portfolioItemClass}
-          style={{
-            backgroundImage: "url(" + thumb_image_url + ")"
-          }}
-        />
+        {/* Quitamos los eventos onMouseEnter/Leave. El CSS se encargará. */}
+        <div className="portfolio-item-wrapper">
+            
+            {/* IMAGEN DE FONDO: Ya no necesita la clase "image-blur" dinámica */}
+            <div
+                className="portfolio-img-background"
+                style={{
+                    backgroundImage: "url(" + thumb_image_url + ")"
+                }}
+            />
 
-        <div className="img-text-wrapper">
-          <div className="logo-wrapper">
-            <img src={logo_url} alt="Logo del proyecto" />
-          </div>
+            {/* TEXTO Y LOGO */}
+            <div className="img-text-wrapper">
+                <div className="logo-wrapper">
+                    <img src={logo_url} alt="logo" />
+                </div>
 
-          <div className="subtitle">{description}</div>
+                <div className="subtitle">{description}</div>
+            </div>
         </div>
-      </div>
     </Link>
   );
 }
