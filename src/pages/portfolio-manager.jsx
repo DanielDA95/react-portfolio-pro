@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import PortfolioSidebarList from "../components/portfolio/portfolio-sidebar-list";
-import PortfolioForm from "../components/portfolio/portfolio-form"; // <--- NUEVO IMPORT
+import PortfolioForm from "../components/portfolio/portfolio-form";
 
 export default function PortfolioManager() {
   const [portfolioItems, setPortfolioItems] = useState([]);
@@ -15,7 +15,6 @@ export default function PortfolioManager() {
   const handleFormSubmissionError = (error) => {
     console.log("handleFormSubmissionError", error);
   };
-  // ----------------------------------------------------------------
 
   const handleDeleteClick = (portfolioItem) => {
     axios
@@ -55,20 +54,23 @@ export default function PortfolioManager() {
 
   return (
     <div className="portfolio-manager-wrapper">
+      
+      {/* COLUMNA IZQUIERDA: La Lista (Sidebar) */}
       <div className="left-column">
-        {/* AHORA USAMOS EL FORMULARIO REAL */}
+        <PortfolioSidebarList
+          handleDeleteClick={handleDeleteClick}
+          data={portfolioItems}
+        />
+      </div>
+
+      {/* COLUMNA DERECHA: El Formulario (Principal) */}
+      <div className="right-column">
         <PortfolioForm
           handleSuccessfulFormSubmission={handleSuccessfulFormSubmission}
           handleFormSubmissionError={handleFormSubmissionError}
         />
       </div>
 
-      <div className="right-column">
-        <PortfolioSidebarList
-          handleDeleteClick={handleDeleteClick}
-          data={portfolioItems}
-        />
-      </div>
     </div>
   );
 }

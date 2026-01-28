@@ -1,25 +1,40 @@
 .portfolio-manager-wrapper {
   display: grid;
-  grid-template-columns: 300px 1fr; /* Sidebar fija a 300px */
+  /* 350px para la sidebar (lista), 1fr para el formulario (resto) */
+  grid-template-columns: 350px 1fr; 
   min-height: calc(100vh - 84px);
 
-  /* Columna Izquierda (Sidebar) - AHORA ES NAVY */
+  /* Columna Izquierda (Sidebar / Lista) */
   .left-column {
-    background-color: $charcoal; /* Fondo Oscuro */
+    background-color: $charcoal; /* Fondo Oscuro (Navy) */
     color: $white;
     padding: 20px;
-    overflow-y: auto;
+    overflow-y: auto; /* Scroll si la lista es muy larga */
+    
+    /* Pequeño ajuste para que se vea mejor la lista */
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    z-index: 10;
   }
 
   /* Columna Derecha (Formulario) */
   .right-column {
-    background-color: $white;
+    background-color: #f8fafc; /* Blanco grisáceo suave para descansar la vista */
     padding: 40px;
     overflow-y: auto;
   }
 
-  @media (max-width: 800px) {
-      grid-template-columns: 1fr;
-      .left-column { height: 300px; }
+  /* MODO MÓVIL (Tablets y Celulares) */
+  @media (max-width: 1000px) {
+      grid-template-columns: 1fr; /* Una sola columna */
+      
+      .right-column {
+        order: 1; /* El formulario va PRIMERO en móvil */
+        height: auto;
+      }
+
+      .left-column {
+        order: 2; /* La lista va DEBAJO en móvil */
+        height: 400px; /* Altura fija para la lista */
+      }
   }
 }

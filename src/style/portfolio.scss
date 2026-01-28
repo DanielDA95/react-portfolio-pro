@@ -146,3 +146,57 @@
         }
     }
 }
+
+/* --- TARJETA DE LLAMADA A LA ACCIÓN (CTA) - NUEVO --- */
+.cta-card-wrapper {
+    background-color: #0F172A; /* Tu color Navy Blue */
+    text-decoration: none; /* Quitar subrayado del Link */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: 2px dashed #38bdf8; /* Borde discontinuo color Cyan */
+    box-sizing: border-box;
+
+    .cta-content {
+        text-align: center;
+        padding: 20px;
+        color: white;
+
+        h3 {
+            font-family: "Titillium Web", sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #cbd5e1; /* Gris claro */
+            margin-bottom: 20px;
+        }
+
+        .cta-icon {
+            font-size: 3rem;
+            display: block;
+            margin-top: 10px;
+            transition: transform 0.3s ease;
+        }
+    }
+
+    /* EFECTO HOVER */
+    &:hover {
+        background-color: #1e293b; /* Un poco más claro al pasar el mouse */
+        border-style: solid; /* El borde se vuelve sólido */
+        
+        .cta-icon {
+            transform: scale(1.2) rotate(-10deg); /* El cohete se mueve */
+        }
+        
+        h3 {
+            color: #38bdf8; /* El título se ilumina en Cyan */
+        }
+    }
+}

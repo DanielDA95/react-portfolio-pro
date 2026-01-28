@@ -11,7 +11,9 @@ const resources = {
       home: {
         welcome: "Bienvenido a mi Portafolio",
         subtitle: "Desarrollador Full Stack | React & Python",
-        portfolio_title: "Mis Proyectos"
+        portfolio_title: "Mis Proyectos",
+        cta_card_title: "Tu Proyecto Aquí",
+        cta_card_subtitle: "Convirtamos tu idea en realidad. ¡Contáctame!"
       },
       about: {
         title: "Ingeniería, Estrategia y Código",
@@ -20,8 +22,8 @@ const resources = {
         bio_p3: "Combino esta mentalidad estratégica con habilidades técnicas en React, Python y metodologías ágiles (SCRUM), garantizando soluciones robustas y entregas precisas."
       },
       contact: {
-        title: "¡Hablemos! 🚀",
-        subtitle: "¿Buscas un desarrollador comprometido?",
+        title: "¿Tienes una idea o un proyecto? ¡Hablemos!", 
+        subtitle: "Llevo tus ideas y proyectos a producción con código limpio y eficiente.",
         phone: "Teléfono",
         location: "Ubicación",
         form_title: "Envíame un mensaje directo",
@@ -41,7 +43,9 @@ const resources = {
       home: {
         welcome: "Welcome to my Portfolio",
         subtitle: "Full Stack Developer | React & Python",
-        portfolio_title: "My Projects"
+        portfolio_title: "My Projects",
+        cta_card_title: "Your Project Here",
+        cta_card_subtitle: "Let's turn your idea into reality. Contact me!"
       },
       about: {
         title: "Engineering, Strategy, and Code",
@@ -50,8 +54,8 @@ const resources = {
         bio_p3: "I combine this strategic mindset with technical skills in React, Python, and agile methodologies (SCRUM), ensuring robust solutions and precise deliveries."
       },
       contact: {
-        title: "Let's Talk! 🚀",
-        subtitle: "Looking for a committed developer?",
+        title: "Have an idea or a project? Let's talk!",
+        subtitle: "I bring your ideas and projects to production with clean, efficient code.",
         phone: "Phone",
         location: "Location",
         form_title: "Send me a direct message",
@@ -71,7 +75,9 @@ const resources = {
       home: {
         welcome: "Bienvenue sur mon Portfolio",
         subtitle: "Développeur Full Stack | React & Python",
-        portfolio_title: "Mes Projets"
+        portfolio_title: "Mes Projets",
+        cta_card_title: "Votre Projet Ici",
+        cta_card_subtitle: "Réalisons votre idée. Contactez-moi !"
       },
       about: {
         title: "Ingénierie, Stratégie et Code",
@@ -80,8 +86,8 @@ const resources = {
         bio_p3: "Je combine cet esprit stratégique avec des compétences techniques en React, Python et SCRUM pour garantir des solutions robustes."
       },
       contact: {
-        title: "Parlons-en!",
-        subtitle: "Vous cherchez un développeur engagé?",
+        title: "Vous avez une idée ou un projet ? Parlons-en !",
+        subtitle: "Je mène vos idées et projets en production avec un code propre et efficace.",
         phone: "Téléphone",
         location: "Localisation",
         form_title: "Message direct",
@@ -101,7 +107,9 @@ const resources = {
       home: {
         welcome: "Willkommen in meinem Portfolio",
         subtitle: "Full Stack Entwickler | React & Python",
-        portfolio_title: "Meine Projekte"
+        portfolio_title: "Meine Projekte",
+        cta_card_title: "Ihr Projekt Hier",
+        cta_card_subtitle: "Lassen Sie uns Ihre Idee verwirklichen. Kontaktieren Sie mich!"
       },
       about: {
         title: "Engineering, Strategie und Code",
@@ -110,8 +118,8 @@ const resources = {
         bio_p3: "Ich kombiniere diese strategische Denkweise mit Fähigkeiten in React, Python und SCRUM, um robuste Lösungen zu garantieren."
       },
       contact: {
-        title: "Lass uns reden!",
-        subtitle: "Suchen Sie einen engagierten Entwickler?",
+        title: "Haben Sie eine Idee oder ein Projekt? Lassen Sie uns reden!",
+        subtitle: "Ich bringe Ihre Ideen und Projekte mit sauberem und effizientem Code in die Produktion.",
         phone: "Telefon",
         location: "Standort",
         form_title: "Direktnachricht",
@@ -131,7 +139,9 @@ const resources = {
       home: {
         welcome: "Benvenuto nel mio Portfolio",
         subtitle: "Sviluppatore Full Stack | React & Python",
-        portfolio_title: "I Miei Progetti"
+        portfolio_title: "I Miei Progetti",
+        cta_card_title: "Il Tuo Progetto Qui",
+        cta_card_subtitle: "Realizziamo la tua idea. Contattami!"
       },
       about: {
         title: "Ingegneria, Strategia e Codice",
@@ -140,8 +150,8 @@ const resources = {
         bio_p3: "Unisco questa mentalità strategica con competenze in React, Python e SCRUM, garantendo soluzioni robuste e consegne precise."
       },
       contact: {
-        title: "Parliamone! 🚀",
-        subtitle: "Cerchi uno sviluppatore impegnato?",
+        title: "Hai un'idea o un progetto? Parliamone!",
+        subtitle: "Porto le tue idee e progetti in produzione con codice pulito ed efficiente.",
         phone: "Telefono",
         location: "Posizione",
         form_title: "Messaggio diretto",
@@ -161,7 +171,9 @@ const resources = {
       home: {
         welcome: "欢迎来到我的作品集",
         subtitle: "全栈开发人员 | React & Python",
-        portfolio_title: "我的项目"
+        portfolio_title: "我的项目",
+        cta_card_title: "您的项目在这里",
+        cta_card_subtitle: "让我们把您的想法变为现实。联系我！"
       },
       about: {
         title: "工程、战略与代码",
@@ -170,8 +182,8 @@ const resources = {
         bio_p3: "我将这种战略思维与 React、Python 和 SCRUM 技能相结合，确保交付稳健的解决方案。"
       },
       contact: {
-        title: "让我们谈谈！🚀",
-        subtitle: "寻找一位敬业的开发人员？",
+        title: "有一个想法或项目？让我们谈谈！",
+        subtitle: "我用整洁高效的代码将您的想法和项目带入生产环境。",
         phone: "电话",
         location: "位置",
         form_title: "私信",
@@ -191,7 +203,9 @@ const resources = {
       home: {
         welcome: "मेरे पोर्टफोलियो में आपका स्वागत है",
         subtitle: "फुल स्टैक डेवलपर | React & Python",
-        portfolio_title: "मेरे प्रोजेक्ट"
+        portfolio_title: "मेरे प्रोजेक्ट",
+        cta_card_title: "आपका प्रोजेक्ट यहाँ",
+        cta_card_subtitle: "आइए आपके विचार को हकीकत में बदलें। मुझसे संपर्क करें!"
       },
       about: {
         title: "इंजीनियरिंग, रणनीति और कोड",
@@ -200,8 +214,8 @@ const resources = {
         bio_p3: "मैं इस रणनीतिक मानसिकता को React, Python और SCRUM कौशल के साथ जोड़ता हूं, जिससे मजबूत समाधान सुनिश्चित होते हैं।"
       },
       contact: {
-        title: "चलो बात करते हैं! 🚀",
-        subtitle: "क्या आप एक प्रतिबद्ध डेवलपर की तलाश में हैं?",
+        title: "क्या आपके पास कोई विचार या प्रोजेक्ट है? चलो बात करते हैं!",
+        subtitle: "मैं आपके विचारों और प्रोजेक्ट्स को स्वच्छ और कुशल कोड के साथ उत्पादन में लाता हूँ।",
         phone: "फ़ोन",
         location: "स्थान",
         form_title: "सीधा संदेश",
