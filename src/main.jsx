@@ -7,7 +7,7 @@ import './i18n'; // <--- IMPORTANTE: Carga la configuración de idiomas
 import './style/main.scss' 
 
 // ESTILOS NUEVOS (MODERNOS) - ¡IMPORTANTE QUE VAYA EL ÚLTIMO!
-import './style/modern-overrides.scss' 
+
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

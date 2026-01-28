@@ -1,15 +1,22 @@
 .content-page-wrapper {
   width: 100vw;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: calc(100vh - 84px);
+  grid-template-columns: 1fr 1fr; /* Escritorio: 2 columnas */
+  min-height: calc(100vh - 84px); /* Usamos min-height para evitar cortes */
+
+  .left-column {
+      height: 100%;
+      width: 100%;
+      /* La imagen de fondo se define en el JSX, aquí aseguramos que ocupe el espacio */
+  }
 
   .right-column {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    padding: 100px;
+    padding: 100px; /* Espacio generoso en pantallas grandes */
+    background-color: $white;
 
     .contact-bullet-points {
       display: grid;
@@ -22,15 +29,35 @@
 
         .icon {
           font-size: 2em;
-          color: $teal;
+          color: $teal; /* Se verá Cyan gracias a las nuevas variables */
         }
 
         .text {
           font-size: 1.5em;
           font-weight: 900;
           margin-left: 21px;
+          color: $charcoal; /* Se verá Navy gracias a las nuevas variables */
         }
       }
     }
+  }
+
+  /* --- MODO MÓVIL (Responsivo) --- */
+  /* Cuando la pantalla sea menor a 900px (Tablets y Móviles) */
+  @media (max-width: 900px) {
+      grid-template-columns: 1fr; /* Pasamos a 1 sola columna */
+      height: auto; /* Permitimos que la página crezca lo que necesite */
+
+      .left-column {
+          /* En móvil, la foto va arriba con una altura fija elegante */
+          height: 400px !important; 
+          width: 100%;
+          order: 1; /* Forzamos que la foto salga primero */
+      }
+
+      .right-column {
+          order: 2; /* El texto va después */
+          padding: 40px 20px; /* Reducimos el padding para que el texto no quede aplastado */
+      }
   }
 }

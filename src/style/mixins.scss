@@ -1,12 +1,19 @@
 @mixin base-btn {
   cursor: pointer;
   height: 42px;
-  font-size: 1em;
-  font-weight: 500;
-  border: 1px solid transparent;
-  transition: all 0.5s ease-in-out;
-  background-color: $teal;
-  color: white;
+  padding: 0 20px;
+  font-family: "Titillium Web", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  
+  /* Estilo "Ghost" Moderno por defecto */
+  background-color: transparent;
+  color: $charcoal;
+  border: 1px solid $charcoal;
+  border-radius: 4px; /* Pequeño radio para suavizar */
+  transition: all 0.3s ease-in-out;
 
   &:active,
   &:focus {
@@ -14,28 +21,34 @@
   }
 
   &:hover {
-    background-color: $dark-teal;
+    background-color: $charcoal;
+    color: $white;
+    transform: translateY(-2px); /* Pequeña elevación */
+    box-shadow: 0 4px 6px rgba(15, 23, 42, 0.2);
   }
 }
 
 @mixin input-element {
-  input {
+  input, textarea, select {
     font-family: "Titillium Web", sans-serif;
     color: $charcoal;
-    padding: 5px 0px;
+    padding: 10px 0;
     width: 100%;
-    border-top: 0px;
-    border-right: 0px;
-    border-left: 0px;
-    border-bottom: 1px solid $teal;
+    border: none;
+    border-bottom: 2px solid #cbd5e1; /* Gris claro por defecto */
     background-color: transparent;
-    transition: 0.5s all ease-in-out;
+    transition: all 0.3s ease-in-out;
     font-size: 1.1em;
-    margin-bottom: 21px;
+    margin-bottom: 25px;
+    outline: none;
+
+    /* Placeholder color */
+    &::placeholder {
+      color: #94a3b8;
+    }
 
     &:focus {
-      outline: none;
-      border-bottom: 1px solid $dark-teal;
+      border-bottom: 2px solid $teal; /* Se ilumina en Cyan al escribir */
     }
   }
 }

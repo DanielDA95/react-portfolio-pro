@@ -5,6 +5,32 @@
     padding-bottom: 50px;
 }
 
+/* --- TÍTULO DE SECCIÓN (NUEVO) --- */
+.portfolio-section-title {
+    text-align: center;
+    color: #0F172A; /* Color Navy (Charcoal) */
+    font-family: "Titillium Web", sans-serif;
+    font-weight: 900; /* Extra negrita */
+    font-size: 1.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 60px; /* Separación de lo de arriba */
+    margin-bottom: 0px; /* Pegadito a los filtros */
+    
+    /* Pequeño detalle decorativo (opcional) */
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Ajuste móvil para el título */
+@media (max-width: 600px) {
+    .portfolio-section-title {
+        font-size: 1.8rem;
+        margin-top: 40px;
+    }
+}
+
 /* --- BARRA DE FILTROS --- */
 .filter-links {
     display: flex;

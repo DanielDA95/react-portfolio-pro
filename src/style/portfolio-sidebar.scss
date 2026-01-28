@@ -1,9 +1,15 @@
 .portfolio-sidebar-list-wrapper {
   .portfolio-item-thumb {
-    padding: 21px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1); /* Separador sutil */
 
-    .portfolio-thumb-img img {
-      width: 100%;
+    .portfolio-thumb-img {
+        margin-bottom: 10px;
+        img {
+          width: 100%;
+          border-radius: 4px;
+          object-fit: cover;
+        }
     }
 
     .text-content {
@@ -12,23 +18,28 @@
       align-items: center;
 
       .title {
-        color: $offwhite;
-        font-size: 1.5em;
+        color: $white; /* Texto blanco sobre fondo Navy */
+        font-size: 1.1em;
+        font-weight: 600;
       }
 
       .actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-gap: 15px;
+        display: flex;
+        gap: 15px;
 
         .action-icon {
           cursor: pointer;
-          color: $offwhite;
-          font-size: 1.5em;
-          transition: 0.5s ease-in-out;
+          color: $grey; /* Iconos inactivos */
+          font-size: 1.2em;
+          transition: 0.3s ease;
 
           &:hover {
-            color: $warning;
+             /* El de editar (pencil) se pone Cyan */
+             &.edit { color: $teal; }
+             /* El de borrar (trash) se pone Rojo */
+             &.delete { color: $warning; }
+             /* Si no tienen clase especifica, usan Cyan */
+             color: $teal; 
           }
         }
       }

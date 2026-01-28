@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { useTranslation } from "react-i18next"; // <--- 1. Importamos la librería de traducción
+import { useTranslation } from "react-i18next";
 import PortfolioItem from "./portfolio-item";
 
 export default function PortfolioContainer() {
-  const { t } = useTranslation(); // <--- 2. Activamos el traductor
+  const { t } = useTranslation(); 
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -50,6 +50,11 @@ export default function PortfolioContainer() {
     // ESTRUCTURA MODERNA: Un padre envuelve todo
     <div className="portfolio-main-wrapper">
       
+      {/* --- TÍTULO DE LA SECCIÓN (NUEVO) --- */}
+      <h2 className="portfolio-section-title">
+        {t('home.portfolio_title')}
+      </h2>
+
       {/* ZONA DE FILTROS (Arriba) - Usamos t() para traducir */}
       <div className="filter-links">
           <button className="btn" onClick={() => handleFilter("eCommerce")}>

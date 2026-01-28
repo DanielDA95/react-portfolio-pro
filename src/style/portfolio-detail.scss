@@ -1,12 +1,16 @@
 .portfolio-detail-wrapper {
   width: 100vw;
+  padding-bottom: 50px;
 
   .banner {
-    height: 300px;
+    height: 400px; /* Un poco más alto para impacto visual */
+    background-size: cover;
+    background-position: center;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0px 15px 20px rgba(0, 0, 0, 0.3);
+    /* Sombra más suave y moderna (estilo Apple) */
+    box-shadow: 0px 10px 30px rgba(15, 23, 42, 0.15); 
   }
 
   .portfolio-detail-description-wrapper {
@@ -14,11 +18,15 @@
     margin-top: 42px;
     display: flex;
     justify-content: center;
+    padding: 0 20px;
 
     .description {
-      width: 700px;
-      font-size: 2em;
-      margin-bottom: 50px;
+      width: 100%;
+      max-width: 800px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: $charcoal; /* Texto Navy */
+      font-weight: 400;
     }
   }
 
@@ -27,18 +35,26 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 40px;
 
     .site-link {
-      padding: 15px;
-      background-color: $teal;
-      border-radius: 3px;
-      text-decoration: none;
+      /* Estilo de Botón Sólido Moderno */
+      padding: 15px 30px;
+      background-color: $teal; /* Cyan Eléctrico */
       color: white;
-      transition: 0.5s ease-in-out;
-      font-size: 1.2em;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease-in-out;
+      font-size: 1rem;
+      box-shadow: 0 4px 6px rgba(56, 189, 248, 0.3);
 
       &:hover {
         background-color: $dark-teal;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(56, 189, 248, 0.4);
       }
     }
   }

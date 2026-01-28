@@ -1,13 +1,6 @@
+/* home.scss - Solo estructura, los estilos visuales están en portfolio.scss */
 .homepage-wrapper {
   display: grid;
   grid-template-columns: 1fr;
-
-  .filter-links {
-    display: flex;
-    justify-content: space-around;
-
-    .btn {
-      width: 100%;
-    }
-  }
+  /* Eliminamos los estilos de .filter-links y .btn de aquí para evitar conflictos */
 }

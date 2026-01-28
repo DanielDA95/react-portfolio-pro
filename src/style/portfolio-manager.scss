@@ -1,12 +1,25 @@
 .portfolio-manager-wrapper {
   display: grid;
-  grid-template-columns: 3fr 1fr;
+  grid-template-columns: 300px 1fr; /* Sidebar fija a 300px */
+  min-height: calc(100vh - 84px);
 
+  /* Columna Izquierda (Sidebar) - AHORA ES NAVY */
   .left-column {
-    background-color: $offwhite;
+    background-color: $charcoal; /* Fondo Oscuro */
+    color: $white;
+    padding: 20px;
+    overflow-y: auto;
   }
 
+  /* Columna Derecha (Formulario) */
   .right-column {
-    background-color: $charcoal;
+    background-color: $white;
+    padding: 40px;
+    overflow-y: auto;
+  }
+
+  @media (max-width: 800px) {
+      grid-template-columns: 1fr;
+      .left-column { height: 300px; }
   }
 }

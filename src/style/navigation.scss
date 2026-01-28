@@ -1,48 +1,89 @@
 .nav-wrapper {
   display: flex;
   justify-content: space-between;
-  padding: 30px;
-
-  .right-side {
-    a {
-      margin-left: 15px;
-      cursor: pointer;
-      color: $teal;
-      transition: 0.5s ease-in-out;
-
-      &:hover {
-        color: $dark-teal;
-      }
-    }
-  }
+  align-items: center; /* Alineación vertical perfecta */
+  padding: 30px 50px; /* Más aire a los lados */
+  background-color: rgba(255, 255, 255, 0.95); /* Ligeramente translúcido */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(5px); /* Efecto vidrio moderno */
 
   .left-side {
     display: flex;
+    align-items: center;
   }
 
   .nav-link-wrapper {
-    height: 22px;
-    border-bottom: 1px solid transparent;
-    transition: 0.5s ease-in-out;
-    margin-right: 20px;
+    margin-right: 30px;
     text-transform: uppercase;
     font-size: 0.9rem;
+    font-weight: 600;
+    position: relative; /* Para el subrayado animado */
 
     a {
-      color: $grey;
+      color: $grey; /* Gris elegante inactivo */
       text-decoration: none;
+      transition: color 0.3s ease;
+      
       &:hover {
-        color: black;
+        color: $charcoal; /* Navy al pasar el mouse */
       }
     }
 
-    &:hover {
-      border-bottom: 1px solid black;
+    /* Línea animada debajo del link */
+    &::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: $teal;
+        transition: width 0.3s ease;
     }
 
-    .nav-link-active {
-      border-bottom: 1px solid black;
-      color: black;
+    &:hover::after {
+        width: 100%;
     }
+  }
+  
+  /* Link Activo */
+  .nav-link-active {
+     color: $charcoal !important;
+     
+     /* Forzamos que la línea se quede en el activo */
+     & ~ .nav-link-wrapper::after { 
+         width: 0; 
+     }
+  }
+
+  /* Lado derecho (Nombre / Login) */
+  .right-side {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: $charcoal;
+
+    a {
+        cursor: pointer;
+        color: $charcoal;
+        
+        &:hover {
+            color: $teal;
+        }
+    }
+  }
+  
+  /* Ajuste Móvil */
+  @media (max-width: 600px) {
+      padding: 20px;
+      flex-direction: column;
+      gap: 20px;
+      
+      .left-side {
+          flex-direction: column;
+          gap: 10px;
+      }
+      .nav-link-wrapper { margin-right: 0; }
   }
 }

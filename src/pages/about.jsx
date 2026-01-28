@@ -1,29 +1,44 @@
 import React from "react";
-import { useTranslation } from "react-i18next"; // <--- 1. Importar
+// BORRADA LA LÍNEA DE IMPORTACIÓN PORQUE ESTÁ EN PUBLIC
+import { useTranslation, Trans } from "react-i18next";
 
 export default function About() {
-  const { t } = useTranslation(); // <--- 2. Activar
+  const { t } = useTranslation();
 
   return (
     <div className="content-page-wrapper">
-      <div
+      {/* Columna Izquierda: Imagen de fondo */}
+      <div 
         className="left-column"
         style={{
-          background: "url('/images/bio/headshot.jpg') no-repeat", // Asegúrate de tener tu foto aquí
+          // REACT BUSCA AUTOMÁTICAMENTE EN LA CARPETA PUBLIC AL EMPEZAR CON "/"
+          background: "url(/images/bio/headshot.jpg) no-repeat",
           backgroundSize: "cover",
           backgroundPosition: "center"
         }}
-      />
-      
+      ></div>
+
+      {/* Columna Derecha: Texto */}
       <div className="right-column">
-        {/* USAMOS LAS VARIABLES DE TRADUCCIÓN */}
-        <h1>{t('about.title')}</h1> 
+        {/* Título */}
+        <h1 style={{ marginBottom: "20px", fontWeight: "900", color: "#0F172A" }}>
+           {t('about.title')}
+        </h1>
         
-        <p>
-            {t('about.bio')}
+        {/* Párrafo 1 */}
+        <p style={{ marginBottom: "15px" }}>
+            <Trans i18nKey="about.bio_p1" />
         </p>
 
-        {/* Puedes añadir más párrafos si quieres en el diccionario */}
+        {/* Párrafo 2 */}
+        <p style={{ marginBottom: "15px" }}>
+            <Trans i18nKey="about.bio_p2" />
+        </p>
+
+        {/* Párrafo 3 */}
+        <p>
+            <Trans i18nKey="about.bio_p3" />
+        </p>
       </div>
     </div>
   );

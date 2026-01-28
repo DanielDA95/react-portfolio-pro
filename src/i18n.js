@@ -3,18 +3,21 @@ import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
 const resources = {
-  // --- ESPAÑOL ---
+  // --- ESPAÑOL (ES) ---
   es: {
     translation: {
       nav: { home: "Inicio", about: "Sobre Mí", contact: "Contacto", blog: "Blog", manager: "Gestor", login: "Entrar", logout: "Salir" },
       filters: { all: "Todos", ecommerce: "eCommerce", scheduling: "Gestión", enterprise: "Empresarial" },
       home: {
         welcome: "Bienvenido a mi Portafolio",
-        subtitle: "Desarrollador Full Stack | React & Python"
+        subtitle: "Desarrollador Full Stack | React & Python",
+        portfolio_title: "Mis Proyectos"
       },
       about: {
         title: "Ingeniería, Estrategia y Código",
-        bio: "Soy Desarrollador Full Stack y estudiante del Grado en Ingeniería Informática en la UNED (España). Combino mi base académica con habilidades prácticas en React, Python, SEO y despliegue de aplicaciones. Aplico la disciplina y estrategia de mi etapa como Teniente (Retirado) del Ejército de Colombia a la gestión de proyectos ágiles con SCRUM. Me enfoco en el 'Deep Work' para resolver lógica compleja, asegurando productos optimizados y listos para el mercado."
+        bio_p1: "Soy Desarrollador Full Stack y estudiante del Grado en Ingeniería Informática en la UNED. Mi enfoque va más allá de la teoría: me motiva la ejecución y <strong>ver mis desarrollos funcionando en producción</strong>.",
+        bio_p2: "Como <strong>Teniente (Retirado)</strong> del Ejército de Colombia, poseo una <strong>capacidad de adaptación inmediata</strong> a entornos nuevos y complejos. Esta experiencia operativa me permite <strong>aprender y dominar nuevas tecnologías con rapidez</strong>, coordinar equipos y cumplir con <strong>deadlines ajustados</strong> bajo presión.",
+        bio_p3: "Combino esta mentalidad estratégica con habilidades técnicas en React, Python y metodologías ágiles (SCRUM), garantizando soluciones robustas y entregas precisas."
       },
       contact: {
         title: "¡Hablemos! 🚀",
@@ -30,18 +33,21 @@ const resources = {
     }
   },
 
-  // --- INGLÉS ---
+  // --- INGLÉS (EN) ---
   en: {
     translation: {
       nav: { home: "Home", about: "About Me", contact: "Contact", blog: "Blog", manager: "Manager", login: "Sign In", logout: "Sign Out" },
       filters: { all: "All", ecommerce: "eCommerce", scheduling: "Scheduling", enterprise: "Enterprise" },
       home: {
         welcome: "Welcome to my Portfolio",
-        subtitle: "Full Stack Developer | React & Python"
+        subtitle: "Full Stack Developer | React & Python",
+        portfolio_title: "My Projects"
       },
       about: {
         title: "Engineering, Strategy, and Code",
-        bio: "I am a Full Stack Developer and Computer Engineering student at UNED (Spain). I combine academic foundations with practical skills in React, Python, SEO, and app deployment. I apply the discipline and strategy from my background as a Lieutenant (Retired) of the Colombian Army to Agile project management with SCRUM. I focus on 'Deep Work' to solve complex logic, ensuring optimized, market-ready products."
+        bio_p1: "I am a Full Stack Developer and Computer Engineering student at UNED (Spain). My focus goes beyond theory: I am driven by execution and <strong>seeing my developments running in production</strong>.",
+        bio_p2: "As a <strong>Lieutenant (Retired)</strong> of the Colombian Army, I possess an <strong>immediate adaptability</strong> to new and complex environments. This operational experience allows me to <strong>quickly learn and master new technologies</strong>, coordinate teams, and meet <strong>tight deadlines</strong> under pressure.",
+        bio_p3: "I combine this strategic mindset with technical skills in React, Python, and agile methodologies (SCRUM), ensuring robust solutions and precise deliveries."
       },
       contact: {
         title: "Let's Talk! 🚀",
@@ -57,18 +63,21 @@ const resources = {
     }
   },
 
-  // --- FRANCÉS ---
+  // --- FRANCÉS (FR) ---
   fr: {
     translation: {
       nav: { home: "Accueil", about: "À Propos", contact: "Contact", blog: "Blog", manager: "Gestion", login: "Connexion", logout: "Déconnexion" },
       filters: { all: "Tous", ecommerce: "e-Commerce", scheduling: "Planification", enterprise: "Entreprise" },
       home: {
         welcome: "Bienvenue sur mon Portfolio",
-        subtitle: "Développeur Full Stack | React & Python"
+        subtitle: "Développeur Full Stack | React & Python",
+        portfolio_title: "Mes Projets"
       },
       about: {
         title: "Ingénierie, Stratégie et Code",
-        bio: "Je suis développeur Full Stack et étudiant en Génie Informatique à l'UNED (Espagne). J'associe des bases académiques à des compétences pratiques en React, Python, SEO et déploiement. J'applique la discipline et la stratégie de mon passé de Lieutenant (retraité) de l'armée colombienne à la gestion de projets agiles avec SCRUM. Je me concentre sur le travail de fond pour livrer des produits optimisés."
+        bio_p1: "Je suis développeur Full Stack et étudiant en Génie Informatique à l'UNED. Au-delà de la théorie, je suis motivé par l'exécution et le fait de <strong>voir mes développements fonctionner en production</strong>.",
+        bio_p2: "En tant que <strong>Lieutenant (Retraité)</strong> de l'armée colombienne, je possède une <strong>capacité d'adaptation immédiate</strong> aux environnements complexes. Cette expérience me permet d'<strong>apprendre rapidement de nouvelles technologies</strong>, de coordonner des équipes et de respecter des <strong>délais serrés</strong> sous pression.",
+        bio_p3: "Je combine cet esprit stratégique avec des compétences techniques en React, Python et SCRUM pour garantir des solutions robustes."
       },
       contact: {
         title: "Parlons-en!",
@@ -84,18 +93,21 @@ const resources = {
     }
   },
 
-  // --- ALEMÁN ---
+  // --- ALEMÁN (DE) ---
   de: {
     translation: {
       nav: { home: "Startseite", about: "Über Mich", contact: "Kontakt", blog: "Blog", manager: "Manager", login: "Anmelden", logout: "Abmelden" },
       filters: { all: "Alle", ecommerce: "E-Commerce", scheduling: "Terminplanung", enterprise: "Unternehmens" },
       home: {
         welcome: "Willkommen in meinem Portfolio",
-        subtitle: "Full Stack Entwickler | React & Python"
+        subtitle: "Full Stack Entwickler | React & Python",
+        portfolio_title: "Meine Projekte"
       },
       about: {
         title: "Engineering, Strategie und Code",
-        bio: "Ich bin Full Stack Entwickler und Informatikstudent an der UNED (Spanien). Ich kombiniere akademische Grundlagen mit praktischen Fähigkeiten in React, Python, SEO und Deployment. Ich wende die Disziplin und Strategie aus meiner Zeit als Leutnant (a.D.) der kolumbianischen Armee auf das agile Projektmanagement mit SCRUM an. Mein Fokus liegt auf der Entwicklung optimierter, marktreifer Produkte."
+        bio_p1: "Ich bin Full Stack Entwickler und Informatikstudent an der UNED. Mein Fokus liegt auf der Ausführung: Mich motiviert es, <strong>meine Entwicklungen in Produktion laufen zu sehen</strong>.",
+        bio_p2: "Als <strong>Leutnant (a.D.)</strong> der kolumbianischen Armee besitze ich eine <strong>sofortige Anpassungsfähigkeit</strong> an komplexe Umgebungen. Diese Erfahrung ermöglicht es mir, <strong>neue Technologien schnell zu erlernen</strong>, Teams zu koordinieren und <strong>knappe Fristen</strong> unter Druck einzuhalten.",
+        bio_p3: "Ich kombiniere diese strategische Denkweise mit Fähigkeiten in React, Python und SCRUM, um robuste Lösungen zu garantieren."
       },
       contact: {
         title: "Lass uns reden!",
@@ -111,18 +123,21 @@ const resources = {
     }
   },
 
-  // --- ITALIANO ---
+  // --- ITALIANO (IT) ---
   it: {
     translation: {
       nav: { home: "Home", about: "Chi Sono", contact: "Contatti", blog: "Blog", manager: "Manager", login: "Accedi", logout: "Esci" },
       filters: { all: "Tutti", ecommerce: "eCommerce", scheduling: "Pianificazione", enterprise: "Aziendale" },
       home: {
         welcome: "Benvenuto nel mio Portfolio",
-        subtitle: "Sviluppatore Full Stack | React & Python"
+        subtitle: "Sviluppatore Full Stack | React & Python",
+        portfolio_title: "I Miei Progetti"
       },
       about: {
         title: "Ingegneria, Strategia e Codice",
-        bio: "Sono sviluppatore Full Stack e studente di Ingegneria Informatica all'UNED (Spagna). Unisco le basi accademiche a competenze pratiche in React, Python, SEO e deployment. Applico la disciplina e la strategia del mio passato da Tenente (in congedo) dell'Esercito Colombiano alla gestione agile dei progetti con SCRUM. Mi concentro sulla creazione di prodotti ottimizzati."
+        bio_p1: "Sono sviluppatore Full Stack e studente di Ingegneria Informatica all'UNED. Mi motiva l'esecuzione e il <strong>vedere i miei sviluppi funzionanti in produzione</strong>.",
+        bio_p2: "Come <strong>Tenente (in congedo)</strong> dell'Esercito Colombiano, possiedo una <strong>capacità di adattamento immediata</strong>. Questa esperienza operativa mi permette di <strong>apprendere rapidamente nuove tecnologie</strong>, coordinare team e rispettare <strong>scadenze strette</strong> sotto pressione.",
+        bio_p3: "Unisco questa mentalità strategica con competenze in React, Python e SCRUM, garantendo soluzioni robuste e consegne precise."
       },
       contact: {
         title: "Parliamone! 🚀",
@@ -138,18 +153,21 @@ const resources = {
     }
   },
 
-  // --- CHINO ---
+  // --- CHINO (ZH) ---
   zh: {
     translation: {
       nav: { home: "首页", about: "关于我", contact: "联系方式", blog: "博客", manager: "管理", login: "登录", logout: "注销" },
       filters: { all: "全部", ecommerce: "电子商务", scheduling: "调度", enterprise: "企业级" },
       home: {
         welcome: "欢迎来到我的作品集",
-        subtitle: "全栈开发人员 | React & Python"
+        subtitle: "全栈开发人员 | React & Python",
+        portfolio_title: "我的项目"
       },
       about: {
         title: "工程、战略与代码",
-        bio: "我是一名全栈开发人员，也是 UNED (西班牙) 的计算机工程专业学生。我将学术基础与 React、Python、SEO 和应用程序部署等实践技能相结合。我将作为哥伦比亚陆军中尉（退役）时获得的纪律和策略应用于 SCRUM 敏捷项目管理。我专注于解决复杂逻辑，确保交付优化且适合市场的产品。"
+        bio_p1: "我是一名全栈开发人员，也是 UNED 的计算机工程专业学生。我的动力来自于执行力以及<strong>看到我的开发成果在生产环境中运行</strong>。",
+        bio_p2: "作为前哥伦比亚陆军<strong>中尉（退役）</strong>，我具备对新环境的<strong>立即适应能力</strong>。这种经验让我能够<strong>快速掌握新技术</strong>，协调团队，并在压力下按时完成<strong>紧迫的截止日期</strong>。",
+        bio_p3: "我将这种战略思维与 React、Python 和 SCRUM 技能相结合，确保交付稳健的解决方案。"
       },
       contact: {
         title: "让我们谈谈！🚀",
@@ -165,18 +183,21 @@ const resources = {
     }
   },
 
-  // --- HINDI ---
+  // --- HINDI (HI) ---
   hi: {
     translation: {
       nav: { home: "घर", about: "मेरे बारे में", contact: "संपर्क करें", blog: "ब्लॉग", manager: "प्रबंधक", login: "साइन इन", logout: "साइन आउट" },
       filters: { all: "सभी", ecommerce: "ई-कॉमर्स", scheduling: "समय-सारणी", enterprise: "उद्यम" },
       home: {
         welcome: "मेरे पोर्टफोलियो में आपका स्वागत है",
-        subtitle: "फुल स्टैक डेवलपर | React & Python"
+        subtitle: "फुल स्टैक डेवलपर | React & Python",
+        portfolio_title: "मेरे प्रोजेक्ट"
       },
       about: {
         title: "इंजीनियरिंग, रणनीति और कोड",
-        bio: "मैं एक फुल स्टैक डेवलपर और UNED (स्पेन) में कंप्यूटर इंजीनियरिंग का छात्र हूं। मैं React, Python, SEO और ऐप परिनियोजन में व्यावहारिक कौशल के साथ शैक्षणिक नींव को जोड़ता हूं। मैं कोलंबियाई सेना के लेफ्टिनेंट (सेवानिवृत्त) के रूप में अपने अनुशासन और रणनीति को SCRUM के साथ प्रोजेक्ट प्रबंधन में लागू करता हूं। मेरा ध्यान बाजार के लिए तैयार उत्पादों को वितरित करने पर है।"
+        bio_p1: "मैं एक फुल स्टैक डेवलपर और UNED में कंप्यूटर इंजीनियरिंग का छात्र हूं। मेरा ध्यान सिद्धांत से परे है: मैं निष्पादन और <strong>अपने विकास कार्यों को उत्पादन में चलते देखने</strong> से प्रेरित हूं।",
+        bio_p2: "कोलंबियाई सेना के <strong>लेफ्टिनेंट (सेवानिवृत्त)</strong> के रूप में, मेरे पास <strong>तत्काल अनुकूलन क्षमता</strong> है। यह परिचालन अनुभव मुझे <strong>नई तकनीकों को जल्दी सीखने</strong>, टीमों का समन्वय करने और दबाव में <strong>सख्त समय सीमा</strong> को पूरा करने की अनुमति देता है।",
+        bio_p3: "मैं इस रणनीतिक मानसिकता को React, Python और SCRUM कौशल के साथ जोड़ता हूं, जिससे मजबूत समाधान सुनिश्चित होते हैं।"
       },
       contact: {
         title: "चलो बात करते हैं! 🚀",
@@ -198,7 +219,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: "es",
+    fallbackLng: "es", 
     interpolation: { escapeValue: false }
   });
 

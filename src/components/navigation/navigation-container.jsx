@@ -1,13 +1,13 @@
 import React from "react";
 import axios from "axios";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { NavLink, Link, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next"; // <--- 1. Importar hook
-import LanguageSwitcher from "../i18n/language-switcher"; // <--- 2. Importar selector
+import { NavLink, useNavigate } from "react-router-dom"; // Link ya no es necesario aquí, pero no molesta si se queda
+import { useTranslation } from "react-i18next"; 
+import LanguageSwitcher from "../i18n/language-switcher";
 
 export default function NavigationContainer(props) {
   const navigate = useNavigate();
-  const { t } = useTranslation(); // <--- 3. Activar traducciones
+  const { t } = useTranslation();
 
   const handleSignOut = () => {
     axios
@@ -27,7 +27,6 @@ export default function NavigationContainer(props) {
   return (
     <div className="nav-wrapper">
       <div className="left-side">
-        {/* AHORA USAMOS t('clave') EN LUGAR DE TEXTO FIJO */}
         <div className="nav-link-wrapper">
           <NavLink to="/" className={({ isActive }) => (isActive ? "nav-link-active" : "")}>
             {t('nav.home')}
@@ -62,20 +61,20 @@ export default function NavigationContainer(props) {
       </div>
 
       <div className="right-side" style={{display: 'flex', alignItems: 'center', gap: '20px'}}>
-        {/* Aquí ponemos el SELECTOR DE IDIOMAS */}
+        {/* Selector de idiomas */}
         <LanguageSwitcher />
 
         <div className="brand">DANIEL DUQUE</div>
 
+        {/* LÓGICA DE VISIBILIDAD DE LOGIN/LOGOUT */}
         {props.loggedInStatus === "LOGGED_IN" ? (
+          // SI ESTÁS LOGUEADO: Ves el botón de salir
           <a onClick={handleSignOut} style={{cursor: 'pointer'}}>
             <FontAwesomeIcon icon="sign-out-alt" /> {t('nav.logout')}
           </a>
-        ) : (
-          <Link to="/auth" style={{cursor: 'pointer', textDecoration: 'none', color: '#2563eb', fontWeight: 'bold'}}>
-             <FontAwesomeIcon icon="lock" /> {t('nav.login')}
-          </Link>
-        )}
+        ) : null} 
+        {/* SI NO ESTÁS LOGUEADO: No ves nada (null) */}
+        
       </div>
     </div>
   );

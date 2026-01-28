@@ -1,33 +1,53 @@
 .auth-page-wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: calc(100vh - 84px);
+  height: calc(100vh - 84px); /* Resta aprox altura del nav */
+  width: 100vw;
 
   .left-column {
     background-size: cover;
+    background-position: center;
   }
 
   .right-column {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: $offwhite;
+    background-color: $white;
 
     .auth-form-wrapper {
-      @include input-element();
-      @include base-grid();
-      grid-gap: 21px;
+      /* Usamos el mixin corregido */
+      @include input-element(); 
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
       padding: 42px;
+      width: 100%;
+      max-width: 400px;
 
       .form-group {
         display: flex;
+        align-items: center;
 
+        /* Iconos del formulario */
         svg {
-          font-size: 2em;
-          color: $teal;
+          font-size: 1.5em;
+          color: $grey; 
           margin-right: 15px;
+          margin-bottom: 25px; /* Alineación con el input */
         }
       }
+      
+      button {
+          @include base-btn();
+          width: 100%;
+          margin-top: 20px;
+      }
     }
+  }
+
+  @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      .left-column { display: none; } /* Ocultar imagen en móvil */
   }
 }
